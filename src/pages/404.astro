@@ -11,7 +11,12 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.notFound.title} | ${config.site.title}`}>
+<Layout
+  title={`${t.notFound.title} | ${config.site.title}`}
+  description="The page you requested could not be found on ImMayank / TestWithAI."
+  ogImage="og/home.png"
+  noindex
+>
   <Header />
 
   <main

@@ -9,6 +9,7 @@ import Main from "@/components/Main.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Datetime from "@/components/Datetime.astro";
 import { slugifyStr } from "@/utils/slugify";
+import { detailPageSeo } from "@/utils/seo";
 import config from "@/config";
 
 export const getStaticPaths = (async () => {
@@ -24,10 +25,7 @@ const { Content } = await render(entry);
 const locale = Astro.currentLocale ?? config.site.lang;
 ---
 
-<Layout
-  title={`${entry.data.title} | Interview`}
-  description={entry.data.description}
->
+<Layout {...detailPageSeo("interview", entry)}>
   <Header />
   <Breadcrumb />
   <Main pageTitle={entry.data.title} pageDesc={entry.data.description}>

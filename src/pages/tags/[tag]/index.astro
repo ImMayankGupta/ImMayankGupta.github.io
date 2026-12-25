@@ -12,6 +12,13 @@ import {
   getEntriesByTag,
   type MultiCollectionEntry,
 } from "@/utils/getMultiCollectionEntries";
+import {
+  absoluteUrl,
+  canonicalUrl,
+  itemListSchema,
+  pageTitle,
+  webPageSchema,
+} from "@/utils/seo";
 import config from "@/config";
 
 export const getStaticPaths = (async () => {
@@ -36,6 +43,27 @@ type Props = {
 const { tagName, entries } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
+const tagUrl = canonicalUrl(`tags/${Astro.params.tag}`);
+const tagTitle = pageTitle(`#${tagName} Articles, Guides & Interview Questions`);
+const tagDescription = `Browse ${entries.length} ${
+  entries.length === 1 ? "article" : "articles"
+}, frameworks, and guides tagged with #${tagName} on ImMayank / TestWithAI.`;
+const tagJsonLd = [
+  webPageSchema({
+    url: tagUrl,
+    name: tagTitle,
+    description: tagDescription,
+    image: absoluteUrl("og/tags.png"),
+    type: "CollectionPage",
+  }),
+  itemListSchema(
+    tagUrl,
+    entries.map(e => ({
+      name: e.data.title,
+      url: absoluteUrl(`${e.section}/${e.id}`),
+    }))
+  ),
+];
 
 const sectionLabels: Record<string, { label: string; badge: string }> = {
   automation: {
@@ -56,8 +84,11 @@ const sectionLabels: Record<string, { label: string; badge: string }> = {
 ---
 
 <Layout
-  title={`Tag: #${tagName} | ${config.site.title}`}
-  description={`All articles, frameworks, and guides tagged with #${tagName}.`}
+  title={tagTitle}
+  description={tagDescription}
+  ogImage="og/tags.png"
+  canonicalURL={tagUrl}
+  jsonLd={tagJsonLd}
 >
   <Header />
   <Breadcrumb />

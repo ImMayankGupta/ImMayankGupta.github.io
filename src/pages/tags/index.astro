@@ -7,13 +7,42 @@ import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
 import { getUniqueTags } from "@/utils/getMultiCollectionEntries";
 import config from "@/config";
+import {
+  absoluteUrl,
+  canonicalUrl,
+  itemListSchema,
+  webPageSchema,
+} from "@/utils/seo";
 
 const tags = await getUniqueTags();
+const tagsUrl = canonicalUrl("tags");
+const tagsTitle = `Explore Topics & Tags | ${config.site.title}`;
+const tagsDescription =
+  "Browse all topics and tags across QA automation frameworks, developer resources, and interview prep guides.";
+
+const tagsJsonLd = [
+  webPageSchema({
+    url: tagsUrl,
+    name: tagsTitle,
+    description: tagsDescription,
+    image: absoluteUrl("og/tags.png"),
+    type: "CollectionPage",
+  }),
+  itemListSchema(
+    tagsUrl,
+    tags.map(({ tag, tagName }) => ({
+      name: `#${tagName}`,
+      url: absoluteUrl(`tags/${tag}`),
+    }))
+  ),
+];
 ---
 
 <Layout
-  title={`Tags | ${config.site.title}`}
-  description="Browse all topics and tags across automation frameworks, developer resources, and interview guides."
+  title={tagsTitle}
+  description={tagsDescription}
+  ogImage="og/tags.png"
+  jsonLd={tagsJsonLd}
 >
   <Header />
   <Breadcrumb />

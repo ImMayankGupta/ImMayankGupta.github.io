@@ -18,5 +18,9 @@ export default [
     },
   },
   { rules: { "no-console": "error" } },
-  { ignores: ["dist/**", ".astro/**", "public/pagefind/**"] },
+  {
+    files: ["scripts/**/*.mjs"],
+    rules: { "no-console": "off" },
+  },
+  { ignores: ["dist/**", ".astro/**", "public/pagefind/**", "public/og/**"] },
 ];

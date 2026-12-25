@@ -25,7 +25,12 @@ const pagefindBundlePath = getAssetPath("pagefind/");
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.searchTitle} | ${config.site.title}`}>
+<Layout
+  title={`${t.pages.searchTitle} | ${config.site.title}`}
+  description="Search all QA automation frameworks, developer resources, and interview guides on ImMayank."
+  ogImage="og/home.png"
+  noindex
+>
   <Header />
 
   <Breadcrumb />

@@ -6,7 +6,7 @@ import {
 } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
-import sitemap from "@astrojs/sitemap";
+import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 import { unified } from "@astrojs/markdown-remark";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
@@ -21,7 +21,26 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      filter: page =>
+        !/\/?(search|404)\/?$/.test(new URL(page).pathname),
+      serialize(item) {
+        const path = new URL(item.url).pathname;
+        if (path === "/" || path === "") {
+          return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 1.0 };
+        }
+        if (/^\/(automation|interview|resources|about|tags)\/?$/.test(path)) {
+          return { ...item, changefreq: ChangeFreqEnum.WEEKLY, priority: 0.8 };
+        }
+        if (path.startsWith("/tags/")) {
+          return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.4 };
+        }
+        return { ...item, changefreq: ChangeFreqEnum.MONTHLY, priority: 0.7 };
+      },
+    }),
+  ],
   i18n: {
     locales: ["en"],
     defaultLocale: "en",

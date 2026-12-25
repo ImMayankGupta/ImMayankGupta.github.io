@@ -1,0 +1,189 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"div">;
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<div class:list={["vc-badge", className]} data-visitor-counter {...attrs}>
+  <span class="vc-icon" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+      <circle cx="12" cy="12" r="2.8"></circle>
+    </svg>
+  </span>
+  <span class="vc-text">
+    <span class="vc-kicker">You are visitor</span>
+    <span class="vc-caption">across TestWithAI</span>
+  </span>
+  <span class="vc-divider" aria-hidden="true"></span>
+  <span class="vc-number" data-visitor-count aria-live="polite">…</span>
+</div>
+
+<script>
+  const COUNTER_URL =
+    "https://abacus.jasoncameron.dev/hit/immayankgupta.github.io/visits";
+  const CACHE_KEY = "immayank.visitor-count";
+
+  async function updateVisitorCount(): Promise<void> {
+    const el = document.querySelector<HTMLElement>("[data-visitor-count]");
+    if (!el) return;
+
+    const cached = localStorage.getItem(CACHE_KEY);
+    if (cached) el.textContent = cached;
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      const response = await fetch(COUNTER_URL, {
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!response.ok) throw new Error("counter unavailable");
+      const data = (await response.json()) as { value?: number };
+      if (typeof data.value !== "number") throw new Error("invalid response");
+      const value = data.value.toLocaleString();
+      el.textContent = value;
+      localStorage.setItem(CACHE_KEY, value);
+      el.classList.remove("is-fresh");
+      void el.offsetWidth;
+      el.classList.add("is-fresh");
+    } catch {
+      if (cached) el.textContent = cached;
+    }
+  }
+
+  document.addEventListener("astro:page-load", updateVisitorCount);
+</script>
+
+<style>
+  .vc-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.35rem 0.45rem 0.35rem 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    border-radius: 9999px;
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 10%, var(--background)),
+      var(--background)
+    );
+    box-shadow:
+      0 2px 16px color-mix(in srgb, var(--accent) 12%, transparent),
+      inset 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent);
+    color: var(--foreground);
+    overflow: hidden;
+  }
+
+  .vc-badge::before {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -20%;
+    width: 35%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent
+    );
+    transform: skewX(-18deg) translateX(-250%);
+    animation: vc-sheen 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes vc-sheen {
+    0%,
+    65% {
+      transform: skewX(-18deg) translateX(-250%);
+    }
+    100% {
+      transform: skewX(-18deg) translateX(650%);
+    }
+  }
+
+  .vc-icon {
+    display: grid;
+    width: 1.55rem;
+    height: 1.55rem;
+    place-items: center;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
+  }
+
+  .vc-icon svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .vc-text {
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-sans);
+    line-height: 1.15;
+  }
+
+  .vc-kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .vc-caption {
+    color: var(--muted-foreground);
+    font-size: 0.58rem;
+  }
+
+  .vc-divider {
+    height: 1.4rem;
+    border-left: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
+
+  .vc-number {
+    min-width: 2.4ch;
+    padding: 0.25rem 0.7rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent-foreground);
+    font-family: var(--font-app);
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .vc-number.is-fresh {
+    animation: vc-pop 0.6s ease-out;
+  }
+
+  @keyframes vc-pop {
+    0% {
+      transform: scale(0.85);
+    }
+    60% {
+      transform: scale(1.08);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vc-badge::before,
+    .vc-number.is-fresh {
+      animation: none;
+    }
+  }
+</style>

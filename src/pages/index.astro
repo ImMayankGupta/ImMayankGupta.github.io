@@ -7,6 +7,12 @@ import Footer from "@/components/Footer.astro";
 import SectionCard from "@/components/SectionCard.astro";
 import SectionCarousel from "@/components/SectionCarousel.astro";
 import config from "@/config";
+import {
+  absoluteUrl,
+  canonicalUrl,
+  webPageSchema,
+  type JsonLdNode,
+} from "@/utils/seo";
 import IconMail from "@/assets/icons/socials/mail.svg";
 import IconWhatsapp from "@/assets/icons/socials/whatsapp.svg";
 
@@ -110,6 +116,48 @@ const automationEntries = sortByDate(automation);
 const resourcesEntries = sortByDate(resources);
 const interviewEntries = sortByDate(interview);
 
+const homeTitle =
+  "Mayank Gupta — QA Automation Architect & SDET | TestWithAI";
+const homeDescription =
+  "QA Automation Architect (SDET) building scalable Playwright, Selenium and API test frameworks, curated developer resources, and interview prep guides. Available for freelance QA automation projects.";
+const homeUrl = canonicalUrl("");
+const homeJsonLd: JsonLdNode[] = [
+  webPageSchema({
+    url: homeUrl,
+    name: homeTitle,
+    description: homeDescription,
+    image: absoluteUrl("og/home.png"),
+  }),
+  {
+    "@type": "Service",
+    "@id": `${homeUrl}#qa-services`,
+    name: "Freelance QA Automation Services",
+    description:
+      "Automation framework development, web and API test automation, mobile testing, CI/CD integration, and QA consultation.",
+    provider: { "@id": `${absoluteUrl()}#person` },
+    areaServed: "Worldwide",
+    serviceType: [
+      "QA Automation Framework Development",
+      "Playwright & Selenium Test Automation",
+      "API Automation Testing",
+      "CI/CD Integration",
+      "QA Automation Consultation",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "QA Automation Services",
+      itemListElement: qaServices.map(service => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.desc,
+        },
+      })),
+    },
+  },
+];
+
 const sections = [
   {
     href: getRelativeLocaleUrl(locale, "automation"),
@@ -135,7 +183,13 @@ const sections = [
 ];
 ---
 
-<Layout>
+<Layout
+  title={homeTitle}
+  description={homeDescription}
+  ogImage="og/home.png"
+  canonicalURL={homeUrl}
+  jsonLd={homeJsonLd}
+>
   <Header />
   <main
     id="main-content"

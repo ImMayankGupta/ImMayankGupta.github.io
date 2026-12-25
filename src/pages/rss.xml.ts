@@ -14,6 +14,8 @@ export async function GET() {
       title: entry.data.title,
       description: entry.data.description,
       pubDate: entry.data.pubDatetime,
+      categories: entry.data.tags,
+      author: config.site.author,
     })),
   });
 }

@@ -5,6 +5,7 @@ import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
+import { absoluteUrl, canonicalUrl, webPageSchema } from "@/utils/seo";
 import config from "@/config";
 
 const about = await getEntry("pages", "about");
@@ -16,19 +17,35 @@ if (!about) {
 }
 
 const { Content } = await render(about);
+const aboutUrl = canonicalUrl("about");
+const aboutTitle = `${about.data.title} Mayank Gupta | ${config.site.title}`;
+const aboutDescription =
+  about.data.description ??
+  "About Mayank Gupta — SDET, QA Automation Architect, and creator of TestWithAI.";
+
+const aboutJsonLd = [
+  webPageSchema({
+    url: aboutUrl,
+    name: aboutTitle,
+    description: aboutDescription,
+    image: absoluteUrl("og/about.png"),
+    type: "AboutPage",
+  }),
+];
 ---
 
 <Layout
-  title={`${about.data.title} | ${config.site.title}`}
-  description={about.data.description}
-  ogImage={about.data.ogImage}
-  canonicalURL={about.data.canonicalURL}
+  title={aboutTitle}
+  description={aboutDescription}
+  ogImage="og/about.png"
+  canonicalURL={aboutUrl}
+  jsonLd={aboutJsonLd}
 >
   <Header />
 
   <Breadcrumb />
 
-  <Main pageTitle={about.data.title} class="app-prose">
+  <Main pageTitle="About Mayank Gupta" class="app-prose">
     <Content />
   </Main>
 
