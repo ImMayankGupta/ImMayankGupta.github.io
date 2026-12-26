@@ -3,7 +3,7 @@ title: "Top 20 JMeter Interview Questions with Answers"
 description: "Apache JMeter interview questions: test plans, thread groups, samplers, listeners, timers, correlation, assertions, distributed testing, and load simulation."
 pubDatetime: 2023-07-19T00:00:00Z
 tags: ["jmeter", "performance-testing", "load-testing", "interview"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-jmeter-interview-questions-with-answer-3f64552765e6"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

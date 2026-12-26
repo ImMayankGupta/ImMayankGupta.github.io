@@ -3,7 +3,7 @@ title: "Top 20 Appium Interview Questions with Answers"
 description: "Appium mobile automation interview questions: architecture, native/hybrid/web apps, gestures, desired capabilities, contexts, locators, and parallel execution."
 pubDatetime: 2023-07-23T00:00:00Z
 tags: ["appium", "mobile-testing", "ios", "android", "interview"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-appium-interview-questions-with-answer-76cc6de33138"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

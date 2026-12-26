@@ -24,8 +24,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: page =>
-        !/\/?(search|404)\/?$/.test(new URL(page).pathname),
+      filter: page => !/\/?(search|404)\/?$/.test(new URL(page).pathname),
       serialize(item) {
         const path = new URL(item.url).pathname;
         if (path === "/" || path === "") {

@@ -3,7 +3,7 @@ title: "Top 20 TestNG Interview Questions with Answers"
 description: "TestNG framework interview questions: annotations, priorities, groups, data providers, parallel execution, dependencies, XML config, and Maven/Gradle integration."
 pubDatetime: 2023-07-09T00:00:00Z
 tags: ["testng", "java", "interview", "test-automation", "junit"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-testng-interview-questions-with-answer-b27b045fa569"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

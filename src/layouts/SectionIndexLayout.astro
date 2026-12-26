@@ -1,0 +1,112 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "./Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import SectionGrid from "@/components/SectionGrid.astro";
+import {
+  absoluteUrl,
+  sectionIndexSeo,
+  SECTION_META,
+  type HubSection,
+} from "@/utils/seo";
+import { slugifyStr } from "@/utils/slugify";
+import config from "@/config";
+
+type Entry = {
+  id: string;
+  body?: string;
+  data: {
+    title: string;
+    description: string;
+    pubDatetime: Date;
+    updatedDatetime?: Date;
+    tags: string[];
+    featured?: boolean;
+  };
+};
+
+type Props = {
+  section: HubSection;
+  entries: Entry[];
+  intro: string[];
+};
+
+const { section, entries, intro } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const meta = SECTION_META[section];
+const seo = sectionIndexSeo(
+  section,
+  entries.map(e => ({
+    name: e.data.title,
+    url: absoluteUrl(`${section}/${e.id}`),
+  }))
+);
+
+const tagCounts = new Map<
+  string,
+  { slug: string; label: string; count: number }
+>();
+for (const entry of entries) {
+  for (const tag of entry.data.tags) {
+    const slug = slugifyStr(tag);
+    const existing = tagCounts.get(slug);
+    if (existing) existing.count++;
+    else tagCounts.set(slug, { slug, label: tag, count: 1 });
+  }
+}
+const topTags = [...tagCounts.values()]
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 16);
+---
+
+<Layout {...seo}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={meta.label} pageDesc={meta.description}>
+    <div class="text-foreground/80 mb-10 space-y-3 text-base leading-relaxed">
+      {intro.map(paragraph => <p>{paragraph}</p>)}
+    </div>
+
+    {
+      entries.length === 0 ? (
+        <p class="text-foreground/70">No guides yet — check back soon.</p>
+      ) : (
+        <>
+          <div class="mb-6 flex items-baseline justify-between gap-3">
+            <h2 class="text-2xl font-bold tracking-wide">
+              All Guides ({entries.length})
+            </h2>
+          </div>
+          <SectionGrid {entries} {section} />
+        </>
+      )
+    }
+
+    {
+      topTags.length > 0 && (
+        <section aria-labelledby="section-tags-heading" class="mt-14">
+          <h2
+            id="section-tags-heading"
+            class="mb-4 text-xl font-bold tracking-wide"
+          >
+            Browse {meta.label} by Topic
+          </h2>
+          <div class="flex flex-wrap gap-2">
+            {topTags.map(({ slug, label, count }) => (
+              <a
+                href={getRelativeLocaleUrl(locale, `tags/${slug}/`)}
+                class="border-border hover:border-accent hover:text-accent rounded border px-3 py-1.5 text-sm transition-colors"
+              >
+                #{label} <span class="text-foreground/50">({count})</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </Main>
+  <Footer />
+</Layout>

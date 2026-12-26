@@ -3,7 +3,7 @@ title: "Top 20 SQL Interview Questions with Answers"
 description: "Core SQL interview questions covering DDL/DML/DQL/DCL, SELECT, JOINs, GROUP BY, primary/foreign keys, views, ACID, and subqueries."
 pubDatetime: 2023-08-06T00:00:00Z
 tags: ["sql", "database", "interview", "fundamentals"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-sql-interview-questions-with-answer-626947575642"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

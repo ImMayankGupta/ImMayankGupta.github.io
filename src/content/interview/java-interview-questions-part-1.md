@@ -3,6 +3,7 @@ title: "Java Interview Questions — Part 1 (Core Fundamentals & JVM Architectur
 description: "Foundational Java interview questions covering JVM, JRE, JDK, bytecode, memory architecture (Heap vs Stack), ClassLoader, Garbage Collection basics, and OOP principles."
 pubDatetime: 2023-07-01T00:00:00Z
 tags: ["java", "jvm", "interview", "programming", "fundamentals"]
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## 1. What is the difference between JDK, JRE, and JVM?

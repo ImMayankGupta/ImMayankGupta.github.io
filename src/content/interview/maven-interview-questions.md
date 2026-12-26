@@ -3,7 +3,7 @@ title: "Top 20 Maven Interview Questions with Answers"
 description: "Maven build tool interview questions covering pom.xml, dependencies, repositories, plugins, profiles, goals, lifecycle phases, and inheritance."
 pubDatetime: 2023-07-09T00:00:00Z
 tags: ["maven", "java", "build-tool", "interview", "devops"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-maven-interview-questions-with-answer-e561ce84be47"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

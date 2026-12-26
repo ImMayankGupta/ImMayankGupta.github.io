@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 3 (Strings)"
 description: "Java String interview questions: String vs StringBuilder vs StringBuffer, string manipulation, comparison, immutability, and common operations."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "strings", "interview", "programming"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-3-f06ddf512b2b"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

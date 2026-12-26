@@ -9,24 +9,24 @@ export const SECTION_META: Record<
   { label: string; indexTitle: string; description: string; ogImage: string }
 > = {
   automation: {
-    label: "Automation",
-    indexTitle: "QA Automation Frameworks & Guides",
+    label: "Automation Guides",
+    indexTitle: "QA Automation Guides & Frameworks",
     description:
-      "Production-ready QA automation frameworks, Playwright and Selenium patterns, API testing guides, and CI/CD recipes for test engineers.",
+      "Production-ready QA automation guides, Playwright and Selenium frameworks, API testing walkthroughs, cheatsheets, and CI/CD recipes for test engineers.",
     ogImage: "og/automation.png",
   },
   interview: {
-    label: "Interview",
-    indexTitle: "QA & SDET Interview Questions with Answers",
+    label: "Interview Prep",
+    indexTitle: "QA & SDET Interview Prep: Questions with Answers",
     description:
-      "In-depth QA and SDET interview questions with answers covering Playwright, Cypress, Java, Python, SQL, REST API, Appium, JMeter, and testing strategy.",
+      "In-depth QA and SDET interview prep with answers covering Playwright, Selenium, Java, Python, SQL, REST API, Appium, JMeter, strategy, and career growth.",
     ogImage: "og/interview.png",
   },
   resources: {
-    label: "Resources",
+    label: "Free Resources",
     indexTitle: "Free Developer & QA Resources",
     description:
-      "Curated free public APIs, AI tools, datasets, and cheatsheets for developers, QA engineers, and SDETs.",
+      "Curated free public APIs, AI tools, and references for developers, QA engineers, and SDETs.",
     ogImage: "og/resources.png",
   },
 };
@@ -59,11 +59,10 @@ export function pageTitle(title: string, section?: string): string {
 }
 
 export function personSchema(): JsonLdNode {
-  const logo = absoluteUrl("mayank-logo.png");
+  const logo = absoluteUrl("images/mayank-logo.webp");
   const sameAs = [
     config.site.profile,
     ...config.socials.map(s => s.url),
-    "https://qamayankgupta.medium.com",
   ].filter((url): url is string => Boolean(url));
 
   return {
@@ -140,7 +139,9 @@ export function webPageSchema({
     isPartOf: { "@id": `${SITE_URL}#website` },
     about: { "@id": `${SITE_URL}#person` },
     inLanguage: config.site.lang,
-    ...(image && { primaryImageOfPage: { "@type": "ImageObject", url: image } }),
+    ...(image && {
+      primaryImageOfPage: { "@type": "ImageObject", url: image },
+    }),
     ...(datePublished && { datePublished: datePublished.toISOString() }),
     ...(dateModified && { dateModified: dateModified.toISOString() }),
   };
@@ -195,6 +196,19 @@ export function articleSchema({
     inLanguage: config.site.lang,
     isAccessibleForFree: true,
     about: { "@id": `${SITE_URL}#person` },
+  };
+}
+
+export function faqSchema(
+  items: { question: string; answer: string }[]
+): JsonLdNode {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map(item => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
   };
 }
 

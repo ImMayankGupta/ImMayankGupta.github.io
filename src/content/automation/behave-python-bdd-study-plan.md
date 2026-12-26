@@ -3,7 +3,6 @@ title: "Behave (Python BDD) Study Plan"
 description: "A practical study plan for Behavior-Driven Development in Python with Behave — covering Gherkin syntax, step definitions, hooks, data-driven testing, and best practices."
 pubDatetime: 2026-03-24T16:54:12Z
 tags: ["behave", "bdd", "python", "automation", "gherkin"]
-externalUrl: "https://qamayankgupta.medium.com/behave-python-bdd-study-plan-e9ee9022e6f9"
 featured: true
 ---
 

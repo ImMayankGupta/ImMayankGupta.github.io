@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 2 (OOP & Access Modifiers)"
 description: "Core Java OOP interview questions: final vs finally vs finalize, abstract class vs interface, access modifiers, method overloading/overriding, and inheritance."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "oop", "interview", "programming", "fundamentals"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-2-ce4220f4cf96"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

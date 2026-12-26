@@ -9,9 +9,9 @@ Hi, I'm **Mayank Gupta** — a Software Development Engineer in Test (SDET) with
 
 I build and share three types of content under the **TestWithAI** umbrella:
 
-- 🤖 **[Automation](/automation/)** — production-ready test automation frameworks and patterns (Playwright, Cypress, Selenium, BDD)
-- 📚 **[Resources](/resources/)** — curated free APIs, AI tools, and developer utilities I actually use
-- 💡 **[Interview](/interview/)** — 25+ interview Q&A guides across Playwright, Cypress, Java, Python, SQL, REST API, Appium, JMeter, and more
+- 🤖 **[Automation Guides](/automation/)** — production-ready test automation frameworks and patterns (Playwright, Cypress, Selenium, BDD)
+- 📚 **[Free Resources](/resources/)** — curated free APIs, AI tools, and developer utilities I actually use
+- 💡 **[Interview Prep](/interview/)** — 30+ interview Q&A guides across Playwright, Selenium, Java, Python, SQL, REST API, Appium, JMeter, and more
 
 ## Skills
 
@@ -24,13 +24,12 @@ I build and share three types of content under the **TestWithAI** umbrella:
 
 ## Beyond the code
 
-When I'm not writing tests, I'm writing about how to write better tests. I share my learnings on [Medium](https://qamayankgupta.medium.com) — much of the content here started life as a Medium post.
+When I'm not writing tests, I'm writing about how to write better tests. Every guide, framework, and interview answer lives right here on this site so you can read the complete version without leaving.
 
 ## Let's connect
 
 - **GitHub** — [@ImMayankGupta](https://github.com/ImMayankGupta)
 - **LinkedIn** — [immayankgupta](https://www.linkedin.com/in/immayankgupta/)
 - **X / Twitter** — [@ImMayankGupta](https://x.com/ImMayankGupta)
-- **Medium** — [qamayankgupta](https://qamayankgupta.medium.com)
 
 If you have an idea, opportunity, or want to collaborate on an open-source testing project, I'd love to hear from you.

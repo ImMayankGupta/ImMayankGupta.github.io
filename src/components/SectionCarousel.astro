@@ -2,6 +2,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import "swiper/css";
 import config from "@/config";
+import { getAssetPath } from "@/utils/withBase";
 
 type Entry = {
   id: string;
@@ -64,8 +65,9 @@ const gridClass = [
         >
           <div class="flex flex-col items-center gap-4 text-center">
             <img
-              src="/icon2.png"
-              alt="section icon"
+              src={getAssetPath(`icons/${section}.svg`)}
+              alt=""
+              aria-hidden="true"
               class="h-10 w-10 object-contain"
             />
             <h3 class="group-hover:text-accent text-lg leading-snug font-bold transition-colors">
@@ -102,8 +104,9 @@ const gridClass = [
                 >
                   <div class="flex flex-col items-center gap-4 text-center">
                     <img
-                      src="/icon2.png"
-                      alt="section icon"
+                      src={getAssetPath(`icons/${section}.svg`)}
+                      alt=""
+                      aria-hidden="true"
                       class="h-10 w-10 object-contain"
                     />
                     <h3 class="group-hover:text-accent text-lg leading-snug font-bold transition-colors">

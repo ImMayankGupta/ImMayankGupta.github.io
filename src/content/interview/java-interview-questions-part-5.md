@@ -3,6 +3,7 @@ title: "Java Interview Questions — Part 5 (Collections Framework Deep Dive)"
 description: "In-depth Java Collections Framework questions: List vs Set vs Map, ArrayList vs LinkedList, HashMap internals, hash collisions, ConcurrentHashMap, and Comparable vs Comparator."
 pubDatetime: 2023-08-01T00:00:00Z
 tags: ["java", "collections", "data-structures", "interview", "programming"]
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## 1. What is the Java Collections Framework Hierarchy?

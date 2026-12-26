@@ -3,7 +3,7 @@ title: "Scenario-based SQL Interview Questions with Answers"
 description: "Real-world SQL scenarios: aggregates, JOINs, subqueries, date functions, LIMIT/OFFSET — the kind of problems asked in analytics and data engineering interviews."
 pubDatetime: 2023-08-06T00:00:00Z
 tags: ["sql", "database", "interview", "scenario", "analytics"]
-externalUrl: "https://qamayankgupta.medium.com/scenario-based-sql-interview-questions-with-answer-f87d9f69fdbf"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

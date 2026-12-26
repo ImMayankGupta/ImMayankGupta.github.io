@@ -3,7 +3,7 @@ title: "Top 20 Mobile Testing Interview Questions with Answers"
 description: "Mobile testing interview questions covering test types, device fragmentation, performance, security, A/B testing, accessibility, and emulators/simulators."
 pubDatetime: 2023-07-23T00:00:00Z
 tags: ["mobile-testing", "ios", "android", "interview", "qa"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-mobile-testing-interview-questions-with-answer-e691744e71ee"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

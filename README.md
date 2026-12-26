@@ -14,9 +14,11 @@
 
 A personal brand hub with three focused content sections:
 
-- 🤖 **Automation** — test automation frameworks (Playwright, Cypress, Selenium, BDD)
-- 📚 **Resources** — free APIs, developer tools, and curated references
-- 💡 **Interview** — 25+ interview Q&A guides across Playwright, Cypress, Java, Python, SQL, REST API, Appium, JMeter, Manual Testing, and more
+- 🤖 **Automation Guides** (`/automation`) — test automation frameworks (Playwright, Cypress, Selenium, BDD), API testing, CI/CD, flaky-test fixes, cheatsheets, and AI in QA
+- 📚 **Free Resources** (`/resources`) — free public APIs, AI tools, and curated references
+- 💡 **Interview Prep** (`/interview`) — 30+ in-depth Q&A guides across Playwright, Selenium, Java, Python, SQL, REST API, Appium, JMeter, Manual Testing, strategy, and career growth
+
+All articles are hosted and read directly on this site — no Medium redirects or external paywalls.
 
 ## 🏗️ Tech stack
 
@@ -33,22 +35,29 @@ A personal brand hub with three focused content sections:
 ```
 src/
 ├── content/
-│   ├── automation/      # Framework guides (markdown)
-│   ├── interview/       # Interview Q&A (markdown)
-│   ├── resources/       # Developer resources (markdown)
-│   └── posts/           # General blog posts
+│   ├── automation/      # Framework guides, tutorials & comparisons (markdown)
+│   ├── interview/       # Interview Q&A & career roadmaps (markdown)
+│   ├── resources/       # Developer resources & cheatsheets (markdown)
+│   └── pages/           # About page (markdown)
 ├── pages/
-│   ├── index.astro      # Hero + Who am I + 3 section cards + Contact
+│   ├── index.astro      # Hero + Who am I + 3 section carousels + Contact
 │   ├── automation/      # Listing + detail pages
 │   ├── interview/       # Listing + detail pages
 │   ├── resources/       # Listing + detail pages
-│   └── about.astro
-├── components/          # Header, Footer, Cards, Socials, etc.
-├── layouts/             # Layout.astro, PostLayout.astro
+│   ├── tags/            # Tag index & per-tag listings
+│   ├── about.astro
+│   ├── 404.astro
+│   ├── search.astro
+│   ├── robots.txt.ts
+│   └── rss.xml.ts
+├── components/          # Header, Footer, VisitCounterDisplay, SectionGrid, RelatedPosts, etc.
+├── layouts/             # Layout, DetailLayout, SectionIndexLayout
+├── utils/               # seo.ts, readingTime.ts, getMultiCollectionEntries.ts, ...
 ├── styles/              # theme.css, global.css, typography.css
 └── i18n/                # Translation strings
+scripts/generate-og.mjs  # Branded 1200x630 social images for every page
 astro-paper.config.ts    # Site title, socials, features
-astro.config.ts          # Astro + fonts + integrations
+astro.config.ts          # Astro + fonts + sitemap + integrations
 ```
 
 ## 🚀 Local development
@@ -101,16 +110,24 @@ The site auto-generates:
 
 ### Frontmatter schema (all sections)
 
-| Field             | Type     | Required                          |
-| ----------------- | -------- | --------------------------------- |
-| `title`           | string   | ✅                                |
-| `description`     | string   | ✅                                |
-| `pubDatetime`     | ISO date | ✅                                |
-| `tags`            | string[] | — (defaults to `[]`)              |
-| `updatedDatetime` | ISO date | —                                 |
-| `externalUrl`     | URL      | —                                 |
-| `featured`        | boolean  | —                                 |
-| `draft`           | boolean  | — (excludes from build if `true`) |
+| Field             | Type     | Required                                                         |
+| ----------------- | -------- | ---------------------------------------------------------------- |
+| `title`           | string   | ✅                                                               |
+| `description`     | string   | ✅                                                               |
+| `pubDatetime`     | ISO date | ✅                                                               |
+| `tags`            | string[] | — (defaults to `[]`)                                             |
+| `updatedDatetime` | ISO date | —                                                                |
+| `externalUrl`     | URL      | —                                                                |
+| `featured`        | boolean  | —                                                                |
+| `draft`           | boolean  | — (excludes from build if `true`)                                |
+| `faq`             | array    | — (`{ question, answer }[]`, adds FAQPage JSON-LD and accordion) |
+
+## 🔍 SEO, OG images & visitor counter
+
+- Every page outputs canonical, robots, OG/Twitter tags, and JSON-LD structured data (`Person`, `WebSite` + `SearchAction`, `WebPage`, `BreadcrumbList`, `TechArticle`, `FAQPage`).
+- `pnpm og` regenerates branded 1200×630 social images in `public/og` using `scripts/generate-og.mjs` and `public/default-og.jpg`.
+- `pnpm build` runs `pnpm og` → `astro check` → `astro build` → Pagefind indexing.
+- The footer visitor counter uses [Abacus](https://abacus.jasoncameron.dev/) for a shared real count with a local cache fallback.
 
 ## 🚢 Deployment
 

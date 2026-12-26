@@ -3,7 +3,7 @@ title: "How to Automate Blockchain Activity with UI Clicks"
 description: "A practical guide to automating blockchain UI interactions using Selenium WebDriver and JavaScript — perfect for testing dApps and Web3 workflows."
 pubDatetime: 2023-09-10T00:00:00Z
 tags: ["blockchain", "selenium", "automation", "web3", "dapps"]
-externalUrl: "https://qamayankgupta.medium.com/how-to-automate-blockchain-activity-with-ui-clicks-64786be70c96"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 Automating blockchain activity through UI clicks can be challenging, as blockchain operations often involve complex interactions with decentralized applications (dApps) and web3.js libraries. However, you can automate interactions with blockchain UIs using tools like Selenium WebDriver and JavaScript. Here's a general guide.

@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 9 (Scenario-Based)"
 description: "Scenario-based Java interview questions: banking, student management, shopping cart, car rental, library — practical class design and method implementation."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "scenario-based", "interview", "oop", "design"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-9-scenario-based-353eded849e0"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

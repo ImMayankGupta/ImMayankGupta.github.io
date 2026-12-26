@@ -3,7 +3,7 @@ title: "Top 20 Performance Testing Interview Questions with Answers"
 description: "Performance testing interview questions: load, stress, endurance, spike testing, performance metrics, baselines, bottlenecks, tuning, and analysis."
 pubDatetime: 2023-07-17T00:00:00Z
 tags: ["performance-testing", "load-testing", "jmeter", "interview"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-performance-testing-interview-questions-with-answer-bec2c85a5fe3"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

@@ -3,7 +3,7 @@ title: "Top 20 Cypress Interview Questions with Answers"
 description: "Cypress E2E testing interview questions covering commands, fixtures, API testing, authentication, custom commands, retries, and CI integration."
 pubDatetime: 2023-07-09T00:00:00Z
 tags: ["cypress", "e2e", "javascript", "interview", "test-automation"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-cypress-interview-questions-with-answer-33f85b363b8b"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 7 (Testing & Automation)"
 description: "Java in QA testing: automation frameworks (Selenium, Appium), dynamic elements, exception handling, data-driven testing, API testing with RestAssured."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "test-automation", "selenium", "interview", "qa"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-7-37688abb29cb"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

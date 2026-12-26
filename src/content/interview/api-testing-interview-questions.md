@@ -3,7 +3,7 @@ title: "Top 20 API Testing Interview Questions with Answers"
 description: "API testing fundamentals: types of testing, tools (Postman, RestAssured, JMeter), authentication, mock servers, response validation, and CI integration."
 pubDatetime: 2023-07-09T00:00:00Z
 tags: ["api-testing", "postman", "rest-assured", "interview", "qa"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-api-testing-interview-questions-with-answer-98b109e6af6f"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

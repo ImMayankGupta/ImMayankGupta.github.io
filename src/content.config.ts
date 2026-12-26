@@ -22,6 +22,9 @@ const sectionSchema = z.object({
   externalUrl: z.url().optional(),
   featured: z.boolean().optional(),
   draft: z.boolean().optional(),
+  faq: z
+    .array(z.object({ question: z.string(), answer: z.string() }))
+    .optional(),
 });
 
 const automation = defineCollection({

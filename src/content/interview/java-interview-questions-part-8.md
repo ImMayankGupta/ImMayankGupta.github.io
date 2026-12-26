@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 8 (For Business Analysts)"
 description: "Java for Business Analysts: why understand Java, BA role in Java projects, requirements analysis, stakeholder communication, UAT, and change management."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "business-analyst", "interview", "requirements"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-8-for-business-analyst-889fbb8393f0"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

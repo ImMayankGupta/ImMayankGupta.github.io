@@ -3,7 +3,7 @@ title: "Top 20 Manual Testing Interview Questions with Answers"
 description: "Core manual QA interview questions: verification vs validation, testing life cycle, test cases, regression, smoke, sanity, exploratory testing, and bug life cycle."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["manual-testing", "qa", "interview", "fundamentals", "sdlc"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-manual-testing-interview-questions-with-answer-41add52796cd"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

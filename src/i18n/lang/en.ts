@@ -5,9 +5,9 @@ export default {
     home: "Home",
     about: "About",
     search: "Search",
-    automation: "Automation",
-    resources: "Resources",
-    interview: "Interview",
+    automation: "Automation Guides",
+    resources: "Free Resources",
+    interview: "Interview Prep",
   },
   home: {
     socialLinks: "Social Links",

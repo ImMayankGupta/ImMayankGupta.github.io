@@ -3,8 +3,8 @@ title: "Top 10 Python Interview Questions with Answers"
 description: "Common Python interview questions covering language basics, decorators, GIL, list vs tuple, generators, memory management, and more — with concise answers."
 pubDatetime: 2023-12-15T10:00:00Z
 tags: ["python", "interview", "programming", "fundamentals"]
-externalUrl: "https://qamayankgupta.medium.com/top-10-interview-questions-on-python-with-answers-68da26b889e9"
 featured: true
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 6 (Advanced Concepts)"
 description: "Advanced Java interview questions: transient, volatile, inner classes, lambda expressions, Stream API, Java Memory Model, composition vs inheritance."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "advanced", "interview", "streams", "concurrency"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-6-2572692b3a4a"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

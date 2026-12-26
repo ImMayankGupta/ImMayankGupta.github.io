@@ -3,7 +3,7 @@ title: "Top 20 REST API Interview Questions with Answers"
 description: "REST fundamentals, HTTP methods, status codes, authentication, versioning, HATEOAS, and best practices for designing and testing RESTful APIs."
 pubDatetime: 2023-07-12T00:00:00Z
 tags: ["rest-api", "api", "interview", "http", "web"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-rest-api-interview-questions-with-answer-7b60f0b4e309"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

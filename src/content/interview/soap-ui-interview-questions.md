@@ -3,7 +3,7 @@ title: "Top 20 SOAP UI Interview Questions with Answers"
 description: "SOAP UI interview questions: WSDL, test cases, test suites, mock services, assertions, property transfer, SSL certificates, and REST/SOAP testing."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["soap-ui", "soap", "web-services", "api", "interview"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-soap-ui-interview-questions-with-answer-f38563ba8732"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

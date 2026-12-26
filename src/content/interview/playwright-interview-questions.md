@@ -3,7 +3,6 @@ title: "Top 20 Playwright Interview Questions (with Answers)"
 description: "A curated list of 20 Playwright interview questions covering core concepts, locators, fixtures, network interception, debugging, and API testing."
 pubDatetime: 2026-04-12T10:00:00Z
 tags: ["playwright", "e2e", "automation", "interview", "typescript"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-playwright-interview-questions-with-answers-737ac27c6568"
 featured: true
 ---
 

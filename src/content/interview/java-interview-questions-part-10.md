@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 10 (Programs)"
 description: "Classic Java programming problems: factorial, palindrome, Fibonacci, prime numbers, binary search, linked list reverse, anagrams, and array operations."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "programming", "interview", "algorithms", "practice"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-10-programs-based-39970bbbd824"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

@@ -3,7 +3,7 @@ title: "Top 20 Selenium with C# Interview Questions with Answers"
 description: "Selenium WebDriver with C# interview questions: launching browsers, locators, dropdowns, alerts, frames, cookies, screenshots, waits, and CI integration."
 pubDatetime: 2023-07-09T00:00:00Z
 tags: ["selenium", "csharp", "webdriver", "interview", "test-automation"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-selenium-with-c-interview-questions-with-answer-cbf10876e9a2"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

@@ -1,0 +1,112 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "./Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Main from "@/components/Main.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Datetime from "@/components/Datetime.astro";
+import ArticleExtras from "@/components/ArticleExtras.astro";
+import { formatDate, getReadingTime } from "@/utils/readingTime";
+import { slugifyStr } from "@/utils/slugify";
+import { detailPageSeo, faqSchema, type HubSection } from "@/utils/seo";
+import config from "@/config";
+
+type Props = {
+  entry: CollectionEntry<HubSection>;
+  section: HubSection;
+};
+
+const { entry, section } = Astro.props;
+const { Content } = await render(entry);
+const locale = Astro.currentLocale ?? config.site.lang;
+const seo = detailPageSeo(section, entry);
+const jsonLd = entry.data.faq?.length
+  ? [...seo.jsonLd, faqSchema(entry.data.faq)]
+  : seo.jsonLd;
+const externalLabel =
+  section === "resources" ? "Visit external resource" : "View on GitHub";
+---
+
+<Layout {...seo} jsonLd={jsonLd}>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle={entry.data.title} pageDesc={entry.data.description}>
+    <div
+      class="text-foreground/60 mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
+    >
+      <Datetime
+        pubDatetime={entry.data.pubDatetime}
+        modDatetime={entry.data.updatedDatetime ?? null}
+      />
+      <span aria-hidden="true">·</span>
+      <span>{getReadingTime(entry.body)} min read</span>
+      {
+        entry.data.updatedDatetime && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>Updated {formatDate(entry.data.updatedDatetime)}</span>
+          </>
+        )
+      }
+    </div>
+    {
+      entry.data.tags.length > 0 && (
+        <div class="mb-8 flex flex-wrap gap-2">
+          {entry.data.tags.map(tag => (
+            <a
+              href={getRelativeLocaleUrl(locale, `tags/${slugifyStr(tag)}/`)}
+              class="border-border text-foreground/70 hover:border-accent hover:text-accent rounded border px-3 py-1 text-sm transition-colors"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      )
+    }
+    {
+      entry.data.externalUrl && (
+        <div class="border-border mb-8 border-t py-4">
+          <a
+            href={entry.data.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-accent inline-flex items-center gap-2 font-medium decoration-dashed underline-offset-4 hover:underline"
+          >
+            {externalLabel} →
+          </a>
+        </div>
+      )
+    }
+    <article class="app-prose">
+      <Content />
+    </article>
+    {
+      entry.data.faq && entry.data.faq.length > 0 && (
+        <section aria-labelledby="faq-heading" class="mt-12">
+          <h2
+            id="faq-heading"
+            class="after:bg-accent mb-6 inline-block text-2xl font-bold after:mt-2 after:block after:h-1 after:w-12 after:rounded after:content-['']"
+          >
+            Frequently Asked Questions
+          </h2>
+          <div class="space-y-3">
+            {entry.data.faq.map(item => (
+              <details class="border-border bg-background rounded-lg border p-5">
+                <summary class="cursor-pointer font-semibold">
+                  {item.question}
+                </summary>
+                <p class="text-foreground/75 mt-3 text-sm leading-relaxed">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )
+    }
+    <ArticleExtras {section} currentId={entry.id} tags={entry.data.tags} />
+  </Main>
+  <Footer />
+</Layout>

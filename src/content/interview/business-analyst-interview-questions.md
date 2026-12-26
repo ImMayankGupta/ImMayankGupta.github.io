@@ -10,7 +10,7 @@ tags:
     "agile",
     "stakeholder-management",
   ]
-externalUrl: "https://qamayankgupta.medium.com/top-20-business-analyst-interview-questions-with-answer-730d5f7e6f54"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

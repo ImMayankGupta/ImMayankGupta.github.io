@@ -3,7 +3,7 @@ title: "Java Interview Questions — Part 4 (OOP Fundamentals)"
 description: "Java OOP interview questions: classes, objects, inheritance, encapsulation, polymorphism, abstraction, composition vs aggregation, and access modifiers."
 pubDatetime: 2023-07-15T00:00:00Z
 tags: ["java", "oop", "interview", "inheritance", "polymorphism"]
-externalUrl: "https://qamayankgupta.medium.com/most-important-java-interview-questions-with-answer-part-4-ecc4d48508c9"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents

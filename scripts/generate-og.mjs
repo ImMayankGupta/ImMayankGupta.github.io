@@ -136,24 +136,23 @@ async function main() {
     },
     {
       file: "automation.png",
-      badge: "AUTOMATION · TESTWITHAI",
-      title: "QA Automation Frameworks & Guides",
+      badge: "AUTOMATION GUIDES · TESTWITHAI",
+      title: "QA Automation Guides & Frameworks",
       description:
         "Production-ready Playwright, Selenium, BDD, API testing, and CI/CD patterns.",
     },
     {
       file: "interview.png",
       badge: "INTERVIEW PREP · TESTWITHAI",
-      title: "QA & SDET Interview Questions",
+      title: "QA & SDET Interview Prep",
       description:
-        "25+ in-depth answer guides covering Playwright, Java, Python, SQL, REST API, and more.",
+        "30+ in-depth answer guides covering Playwright, Selenium, Java, Python, SQL, REST API, and more.",
     },
     {
       file: "resources.png",
-      badge: "RESOURCES · TESTWITHAI",
+      badge: "FREE RESOURCES · TESTWITHAI",
       title: "Free Developer & QA Resources",
-      description:
-        "Curated public APIs, AI tools, datasets, and cheatsheets for engineers.",
+      description: "Curated public APIs, AI tools, and references for engineers.",
     },
     {
       file: "about.png",
@@ -177,9 +176,9 @@ async function main() {
   }
 
   const badges = {
-    automation: "AUTOMATION · TESTWITHAI",
+    automation: "AUTOMATION GUIDES · TESTWITHAI",
     interview: "INTERVIEW PREP · TESTWITHAI",
-    resources: "RESOURCES · TESTWITHAI",
+    resources: "FREE RESOURCES · TESTWITHAI",
   };
 
   for (const section of SECTIONS) {

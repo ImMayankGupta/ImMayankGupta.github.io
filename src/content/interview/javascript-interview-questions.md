@@ -3,7 +3,7 @@ title: "Top 20 JavaScript Interview Questions with Answers"
 description: "Core JavaScript interview questions: hoisting, closures, let/const/var, this, async/await, promises, arrow functions, event delegation, and equality operators."
 pubDatetime: 2023-07-09T00:00:00Z
 tags: ["javascript", "interview", "programming", "web"]
-externalUrl: "https://qamayankgupta.medium.com/top-20-javascript-interview-questions-with-answer-38074f9714ad"
+updatedDatetime: 2026-12-26T00:00:00Z
 ---
 
 ## Table of contents
